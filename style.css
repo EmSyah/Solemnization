@@ -84,7 +84,8 @@ button { font: inherit; cursor: pointer; }
 .hotspot { height: calc(var(--h) * var(--u)); border-radius: calc(10 * var(--u)); -webkit-tap-highlight-color: transparent; }
 .hotspot:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .hotspot.rsvp { padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 999px; transition: box-shadow .2s, transform .2s; }
-.hotspot.rsvp:hover { box-shadow: 0 0 0 3px rgba(211, 161, 63, .35); }
+@media (hover: hover) { .hotspot.rsvp:hover { box-shadow: 0 0 0 3px rgba(211, 161, 63, .35); } }   /* desktop only: no sticky ring on phones */
+.hotspot.rsvp:active { background: rgba(255, 255, 255, .18); }
 
 /* ---------- Page 4: countdown + wishes (Canva colours and fonts) ---------- */
 .block { text-align: center; font-size: calc(11 * var(--u)); }
