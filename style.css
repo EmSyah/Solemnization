@@ -36,9 +36,9 @@ button { font: inherit; cursor: pointer; }
 .letter.top { top: 0; }
 .letter.bottom { bottom: 0; }
 .letter-mid { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; }
-.letter.middle { position: relative; display: block; margin: 0 auto; left: 0; transform: none; }
+.letter.middle { position: relative; display: block; left: 0; transform: none; margin-left: calc((100% - var(--lw)) / 2); }   /* centred even when wider than the screen */
 .cover-hint {
-    position: absolute; left: 0; right: 0; top: calc(100% + var(--lw) * 0.004); margin: 0;
+    position: absolute; left: 0; right: 0; bottom: calc(var(--lw) * 0.05); margin: 0;
     text-align: center; font-family: var(--sans); font-weight: 600; color: #6b5d4f;
     font-size: calc(var(--page-w) / 34); letter-spacing: .22em; text-transform: uppercase;
     animation: hint 2.4s ease-in-out infinite;
