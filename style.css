@@ -80,7 +80,7 @@ button { font: inherit; cursor: pointer; }
 .L.rot180 { transform: rotate(180deg); }
 .hotspot { height: calc(var(--h) * var(--u)); border-radius: calc(10 * var(--u)); -webkit-tap-highlight-color: transparent; }
 .hotspot:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.hotspot.rsvp { border-radius: 999px; transition: box-shadow .2s, transform .2s; }
+.hotspot.rsvp { padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 999px; transition: box-shadow .2s, transform .2s; }
 .hotspot.rsvp:hover { box-shadow: 0 0 0 3px rgba(211, 161, 63, .35); }
 
 /* "DENGARKAN ALUNAN KASIH" (plays the music) */
@@ -102,28 +102,9 @@ button { font: inherit; cursor: pointer; }
 }
 .countdown b { display: block; font-weight: 400; font-size: calc(20 * var(--u)); line-height: 1.1; color: var(--green); }
 .countdown small { font-family: var(--sans); font-size: calc(7.5 * var(--u)); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
-.wish-card {
-    display: grid; gap: calc(8 * var(--u)); padding: calc(12 * var(--u));
-    border: 1px solid rgba(211, 161, 63, .5); border-radius: calc(12 * var(--u)); background: rgba(255, 255, 255, .72);
-}
-.wish-card input, .wish-card textarea {
-    width: 100%; padding: calc(7 * var(--u)) calc(9 * var(--u)); border-radius: calc(8 * var(--u));
-    border: 1px solid rgba(211, 161, 63, .45); background: #fff; color: var(--green);
-    font: calc(11.5 * var(--u)) / 1.4 'Alice', serif; resize: none;
-}
-.wish-card input:focus, .wish-card textarea:focus { outline: 2px solid rgba(211, 161, 63, .45); outline-offset: 0; }
-.wish-card ::placeholder { color: #b9a27a; }
-.pill {
-    justify-self: center; padding: calc(8 * var(--u)) calc(26 * var(--u)); border: 0; border-radius: 999px;
-    background: #c9a052; color: #fffaf1; font: calc(12.5 * var(--u)) 'Alice', serif;
-    box-shadow: 0 calc(5 * var(--u)) calc(12 * var(--u)) rgba(150, 110, 40, .3);
-}
-.pill:disabled { opacity: .6; cursor: wait; }
-.wish-msg { margin: 0; min-height: 1em; font-size: calc(10 * var(--u)); color: #b23a3a; }
-.wish-msg.ok { color: var(--green); }
 .wish-list {
     list-style: none; margin: calc(12 * var(--u)) 0 0; padding: 0 calc(2 * var(--u));
-    max-height: calc(170 * var(--u)); overflow-y: auto; text-align: left; overscroll-behavior: contain;
+    max-height: calc(300 * var(--u)); overflow-y: auto; text-align: left; overscroll-behavior: contain;
 }
 .wish-list li {
     margin-bottom: calc(7 * var(--u)); padding: calc(8 * var(--u)) calc(10 * var(--u));
@@ -133,6 +114,37 @@ button { font: inherit; cursor: pointer; }
 .wish-list b { display: block; color: var(--green); font-size: calc(11.5 * var(--u)); }
 .wish-list small { display: block; margin-top: 2px; font-family: var(--sans); font-size: calc(7.5 * var(--u)); letter-spacing: .08em; color: var(--gold); }
 .wish-list .empty { border: 0; background: none; text-align: center; color: var(--gold); }
+
+.pill {
+    justify-self: center; padding: calc(8 * var(--u)) calc(26 * var(--u)); border: 0; border-radius: 999px;
+    background: #c9a052; color: #fffaf1; font: calc(12.5 * var(--u)) 'Alice', serif;
+    box-shadow: 0 6px 14px rgba(150, 110, 40, .3); transition: transform .2s;
+}
+.pill:hover { transform: translateY(-1px); }
+.pill:disabled { opacity: .6; cursor: wait; transform: none; }
+
+/* ---------- RSVP popup ---------- */
+dialog {
+    width: min(360px, 92vw); padding: 0; border: 0; border-radius: 18px; color: var(--green);
+    background: #fdf4f3 url(img/canva/paper-bg.jpg) center / cover;
+    box-shadow: 0 24px 60px rgba(80, 30, 40, .3);
+}
+dialog::backdrop { background: rgba(60, 30, 35, .45); backdrop-filter: blur(2px); }
+#rsvp-form { position: relative; display: grid; gap: 10px; padding: 28px 22px 24px; text-align: center; }
+#rsvp-form h2 { margin: 0; font-family: var(--script); font-weight: 400; font-size: 38px; color: var(--green); }
+.modal-intro { margin: -4px 0 6px; font-size: 13.5px; color: var(--gold); }
+.modal-close { position: absolute; top: 6px; right: 8px; width: 36px; height: 36px; border: 0; background: none; font-size: 26px; line-height: 1; color: var(--gold); }
+#rsvp-form input, #rsvp-form select, #rsvp-form textarea {
+    width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(211, 161, 63, .55);
+    background: #fff; color: var(--green); font: 15px/1.4 'Alice', serif; resize: none; appearance: none;
+}
+#rsvp-form select { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23d3a13f' stroke-width='1.6'/%3E%3C/svg%3E") right 12px center / 12px no-repeat; }
+#rsvp-form select:invalid { color: #b9a27a; }
+#rsvp-form ::placeholder { color: #b9a27a; }
+#rsvp-form :focus { outline: 2px solid rgba(211, 161, 63, .45); outline-offset: 0; }
+#rsvp-form .pill { margin-top: 4px; padding: 11px 40px; font-size: 16px; }
+.form-msg { margin: 0; min-height: 1.1em; font-size: 13px; color: #b23a3a; }
+.form-msg.ok { color: var(--green); }
 
 /* gentle reveal of the text layers */
 .fade { opacity: 0; transform: translateY(calc(12 * var(--u))); transition: opacity 1s ease, transform 1s ease; }

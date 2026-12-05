@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Alice&family=Great+Vibes&family=Josefin+Sans:wght@600&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="img/canva/envelope-bg.jpg">
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body class="locked">
 
@@ -68,11 +68,10 @@
     </section>
 
     <!-- ===== PAGE 4: programme + RSVP + countdown + wishes ===== -->
-    <section class="board paper tall" aria-label="Atur cara majlis" style="--ph:960">
+    <section class="board paper tall" aria-label="Atur cara majlis" style="--ph:900">
         <img class="L fade" src="img/canva/programme.webp" style="--x:75;--y:27;--w:210"
              alt="Atur Cara Majlis: 11:00 AM Kehadiran Tetamu, 12:30 PM Ketibaan Pengantin, 1:30 PM Makan Beradab, 3:30 PM Majlis Berakhir.">
-        <a class="L hotspot rsvp" id="rsvp" href="https://tally.so/r/vXezq4" target="_blank" rel="noopener"
-           aria-label="Sahkan Kehadiran" style="--x:97;--y:246;--w:166;--h:40"></a>
+        <button type="button" class="L hotspot rsvp" id="rsvp" aria-label="Sahkan Kehadiran" style="--x:97;--y:246;--w:166;--h:40"></button>
 
         <!-- Countdown -->
         <div class="L block fade" style="--x:30;--y:326;--w:300">
@@ -85,27 +84,48 @@
             </div>
         </div>
 
-        <!-- Wishes -->
+        <!-- Guest wishes (live from Firebase, written through the RSVP form) -->
         <div class="L block fade" style="--x:30;--y:440;--w:300">
-            <h2 class="c-title">Ucapan &amp; Doa</h2>
-            <form id="wish-form" class="wish-card" novalidate>
-                <input name="nama" maxlength="60" placeholder="Nama" aria-label="Nama" autocomplete="name" required>
-                <textarea name="ucapan" maxlength="500" rows="3" placeholder="Tulis ucapan dan doa untuk pengantin…" aria-label="Ucapan" required></textarea>
-                <p class="wish-msg" id="wish-msg" role="status"></p>
-                <button type="submit" class="pill" id="wish-submit">Hantar Ucapan</button>
-            </form>
-            <ul id="wish-list" class="wish-list" aria-label="Ucapan tetamu"></ul>
+            <h2 class="c-title">Ucapan Tetamu</h2>
+            <ul id="wish-list" class="wish-list" aria-label="Ucapan tetamu" tabindex="0">
+                <li class="empty">Belum ada ucapan. Jadilah yang pertama!</li>
+            </ul>
         </div>
 
-        <img class="L" src="img/canva/roses.webp" alt="" style="--x:-8;--y:850;--w:377">
+        <img class="L" src="img/canva/roses.webp" alt="" style="--x:-8;--y:790;--w:377">
     </section>
 </main>
 
-<script async src="https://tally.so/widgets/embed.js"></script>
-<!-- Firebase: stores the guest wishes. Configure in wishes.js -->
+<!-- ===== RSVP POPUP (saved to Firebase, see rsvp.js) ===== -->
+<dialog id="rsvp-modal" aria-labelledby="rsvp-title">
+    <form id="rsvp-form" novalidate>
+        <button type="button" class="modal-close" id="rsvp-close" aria-label="Tutup">×</button>
+        <h2 id="rsvp-title">Sahkan Kehadiran</h2>
+        <p class="modal-intro">Mohon maklumkan kehadiran anda ke majlis kami.</p>
+        <input name="nama" maxlength="100" placeholder="Nama penuh" aria-label="Nama penuh" autocomplete="name" required>
+        <select name="kehadiran" aria-label="Kehadiran" required>
+            <option value="" disabled selected hidden>Kehadiran</option>
+            <option value="Hadir">Hadir</option>
+            <option value="Tidak Hadir">Tidak Hadir</option>
+        </select>
+        <select name="jumlah" aria-label="Bilangan tetamu">
+            <option value="" disabled selected hidden>Bilangan tetamu</option>
+            <option value="1">1 orang</option>
+            <option value="2">2 orang</option>
+            <option value="3">3 orang</option>
+            <option value="4">4 orang</option>
+            <option value="5">5 orang</option>
+        </select>
+        <textarea name="ucapan" rows="4" maxlength="1000" placeholder="Ucapan dan doa untuk pengantin…" aria-label="Ucapan"></textarea>
+        <p class="form-msg" id="rsvp-msg" role="status" aria-live="polite"></p>
+        <button type="submit" class="pill" id="rsvp-submit">Hantar</button>
+    </form>
+</dialog>
+
+<!-- Firebase: RSVP + guest wishes. Configure in rsvp.js -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="wishes.js"></script>
-<script src="script.js?v=2"></script>
+<script src="rsvp.js?v=3"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
