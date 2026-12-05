@@ -6,23 +6,23 @@
     <meta name="format-detection" content="telephone=no">
     <title>Walimatulurus Ain &amp; Emir</title>
     <meta name="description" content="Walimatulurus Nur Ain Izzati &amp; Muhammad Emir Syahmi · Ahad, 19 September 2027 · The Urban Kuala Lumpur">
-    <meta name="theme-color" content="#f8e3e6">
-
-    <!-- WhatsApp / social share preview. Replace the og:url and og:image addresses with your GitHub Pages address. -->
+    <meta name="theme-color" content="#f6e7e7">
     <meta property="og:title" content="Walimatulurus Ain &amp; Emir">
     <meta property="og:description" content="Ahad, 19 September 2027 · 11:00 AM · The Urban Kuala Lumpur">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="img/share-preview.jpg">
+    <meta property="og:url" content="https://emsyah.github.io/Solemnization/">
+    <meta property="og:image" content="https://emsyah.github.io/Solemnization/img/canva/envelope-bg.jpg">
 
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23a51d24'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-style='italic' font-size='26' fill='%23e6c06a'>A&amp;E</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alice&family=Amiri:wght@700&family=Great+Vibes&family=Grenze+Gotisch:wght@500&family=Josefin+Sans:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alice&family=Great+Vibes&family=Josefin+Sans:wght@600&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="img/canva/envelope-bg.jpg">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="locked">
 
-<!-- ===== 01. ENVELOPE INTRO (tap to open) ===== -->
+<!-- ===== 01. ENVELOPE INTRO ("Interactive wedding envelope" in Canva) ===== -->
 <div id="envelope-screen" role="dialog" aria-label="Kad jemputan">
     <button id="envelope" type="button" aria-label="Buka kad jemputan Ain dan Emir">
         <span class="env-back"></span>
@@ -34,181 +34,57 @@
     <p class="env-hint">Sentuh untuk membuka</p>
 </div>
 
-<!-- Floating music button -->
 <button id="music-toggle" type="button" aria-label="Main atau henti muzik" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="18" cy="16" r="3" fill="currentColor"/></svg>
 </button>
 <div id="yt-music" aria-hidden="true"></div>
 
+<!--
+  Each page is a 360 × 720 artboard, the same size as the Canva pages.
+  Layers are positioned with --x / --y / --w in Canva units (1 unit = 1/360 of the page width).
+-->
 <main id="card">
+    <h1 class="sr-only">Walimatulurus Ain &amp; Emir</h1>
 
-    <!-- ===== 02. WAX SEAL COVER ===== -->
-    <section class="page page-seal">
-        <img class="garland garland-top" src="img/garland-top.svg" alt="">
-        <svg class="fold-lines" viewBox="0 0 360 720" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 250 L180 420 L360 250" fill="none" stroke="rgba(120,110,100,.25)" stroke-width="1.2"/>
-        </svg>
-        <div class="wax-seal reveal">
-            <svg class="wax" viewBox="0 0 300 300" aria-hidden="true">
-                <defs>
-                    <radialGradient id="waxG" cx="40%" cy="35%" r="75%">
-                        <stop offset="0" stop-color="#d0333c"/>
-                        <stop offset=".55" stop-color="#a51d24"/>
-                        <stop offset="1" stop-color="#6e0f15"/>
-                    </radialGradient>
-                    <filter id="waxShadow" x="-20%" y="-20%" width="140%" height="140%">
-                        <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#3a0a0d" flood-opacity=".35"/>
-                    </filter>
-                </defs>
-                <path filter="url(#waxShadow)" fill="url(#waxG)" d="M150 12 C 196 10 232 30 258 62 C 282 92 296 120 290 160 C 300 196 286 232 256 258 C 228 284 196 296 154 290 C 116 298 78 286 50 262 C 22 238 6 204 12 162 C 4 124 16 88 44 60 C 72 30 108 8 150 12Z"/>
-                <path fill="none" stroke="rgba(255,255,255,.18)" stroke-width="6" stroke-linecap="round" d="M62 78 C 84 52 112 38 146 34"/>
-                <circle cx="150" cy="152" r="112" fill="#8d161d" opacity=".55"/>
-            </svg>
-            <div class="seal-face">
-                <svg class="seal-ring" viewBox="0 0 200 200" aria-hidden="true">
-                    <circle cx="100" cy="100" r="96" fill="none" stroke="#d6b15e" stroke-width="1.4"/>
-                    <circle cx="100" cy="100" r="91" fill="none" stroke="#d6b15e" stroke-width=".7"/>
-                    <path id="sealArc" d="M 32 120 A 70 70 0 0 0 168 120" fill="none"/>
-                    <text font-family="Josefin Sans, sans-serif" font-size="7.2" font-weight="600" letter-spacing="1.6" fill="#e31919">
-                        <textPath href="#sealArc" startOffset="50%" text-anchor="middle">DENGARKAN ALUNAN KASIH</textPath>
-                    </text>
-                </svg>
-                <p class="seal-names">Ain Izzati<span>&amp;</span>Emir Syahmi</p>
-            </div>
-        </div>
-        <a class="scroll-cue" href="#utama" aria-label="Tatal ke bawah"><span></span></a>
-        <img class="garland garland-bottom" src="img/garland-bottom.svg" alt="">
+    <!-- ===== PAGE 1: wax seal ===== -->
+    <section class="board" aria-label="Ain Izzati dan Emir Syahmi">
+        <img class="L" src="img/canva/envelope-bg.jpg" alt="" style="--x:-151;--y:-111;--w:663">
+        <img class="L rot180" src="img/canva/garland.webp" alt="" style="--x:-50;--y:-69;--w:460">
+        <img class="L fade" src="img/canva/seal-names.webp" alt="Ain Izzati &amp; Emir Syahmi" style="--x:39;--y:191;--w:276">
+        <button type="button" class="L tagline" id="tagline" style="--x:143;--y:424;--w:90">DENGARKAN ALUNAN KASIH</button>
+        <img class="L" src="img/canva/garland.webp" alt="" style="--x:-110;--y:588;--w:600">
     </section>
 
-    <!-- ===== 03. WALIMATULURUS HERO ===== -->
-    <section class="page page-hero" id="utama">
-        <img class="garland garland-top" src="img/garland-top.svg" alt="">
-        <img class="bouquet bouquet-left" src="img/bouquet-left.svg" alt="">
-        <img class="bouquet bouquet-right" src="img/bouquet-right.svg" alt="">
-
-        <h1 class="title-script reveal">Walimatulurus</h1>
-        <p class="couple-script reveal">Ain<span class="amp">&amp;</span>Emir</p>
-        <p class="verse reveal">“Dan Kami Menciptakan Kamu Berpasang-Pasangan”<br>(An-Naba’ : 8)</p>
-
-        <div class="date-row reveal" aria-label="Ahad, 19 September, 11:00 pagi">
-            <span class="date-side">AHAD</span>
-            <span class="date-day">19</span>
-            <span class="date-side">11:00 AM</span>
-            <span class="date-month">SEPTEMBER</span>
-        </div>
-
-        <div class="countdown reveal" id="countdown" aria-live="polite">
-            <div><b id="cd-days">0</b><small>Hari</small></div>
-            <div><b id="cd-hours">0</b><small>Jam</small></div>
-            <div><b id="cd-mins">0</b><small>Minit</small></div>
-            <div><b id="cd-secs">0</b><small>Saat</small></div>
-        </div>
-        <img class="garland garland-bottom" src="img/garland-bottom.svg" alt="">
+    <!-- ===== PAGE 2: Walimatulurus ===== -->
+    <section class="board paper" aria-label="Walimatulurus">
+        <img class="L rot180" src="img/canva/garland.webp" alt="" style="--x:-50;--y:-69;--w:460">
+        <img class="L box" src="img/canva/bouquet.webp" alt="" style="--x:-133;--y:161;--w:229;--h:225;--r:-135deg;--flip:-1">
+        <img class="L box" src="img/canva/bouquet.webp" alt="" style="--x:233;--y:191;--w:229;--h:225;--r:-26deg">
+        <img class="L fade" src="img/canva/title.webp" alt="Walimatulurus Ain &amp; Emir" style="--x:59;--y:87;--w:246">
+        <img class="L fade" src="img/canva/date.webp" alt="“Dan Kami Menciptakan Kamu Berpasang-Pasangan” (An-Naba’ : 8). Ahad, 19 September, 11:00 AM" style="--x:62;--y:433;--w:244">
+        <img class="L" src="img/canva/garland.webp" alt="" style="--x:-110;--y:588;--w:600">
     </section>
 
-    <!-- ===== 04. INVITATION & DETAILS ===== -->
-    <section class="page page-details" id="butiran">
-        <p class="salam reveal" lang="ar" dir="rtl">ٱلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ ٱللَّٰهِ وَبَرَكَاتُهُ</p>
-
-        <p class="gold reveal">Dengan nama Allah yang Maha Pengasih lagi Maha Penyayang<br>kami</p>
-
-        <p class="green names-block reveal">Roffi bin Muda<br>&amp;<br>Noraizan binti Kamaruddin</p>
-
-        <p class="gold reveal">Dengan penuh kesyukuran, kami mempersilakan<br>Dato’ | Datin | Tuan | Puan | Encik | Cik<br>seisi keluarga hadir ke majlis perkahwinan Puteri kami</p>
-
-        <p class="green names-block reveal">Nur Ain Izzati binti Roffi<br>&amp;<br>Muhammad Emir Syahmi bin Zainal Abideen</p>
-
-        <dl class="info reveal">
-            <dt>Tarikh</dt>
-            <dd>Ahad | 19 September 2027</dd>
-            <dt>Waktu</dt>
-            <dd>11:00 AM - 3:30 PM</dd>
-            <dt>Tempat</dt>
-            <dd>The Urban Kuala Lumpur<br>306, Jln Ampang, Kampung Berembang,<br>55000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur</dd>
-        </dl>
-
-        <div class="nav-links reveal">
-            <a href="https://share.google/yHIHlGhgd9kBvH6NE" target="_blank" rel="noopener" class="nav-app">
-                <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#34a853" d="M6 10h24v30H6z"/><path fill="#fbbc04" d="M6 26l14-14h10L6 36z"/><path fill="#4285f4" d="M20 40l10-10v10z"/><path fill="#ea4335" d="M34 4a9 9 0 0 0-9 9c0 7 9 16 9 16s9-9 9-16a9 9 0 0 0-9-9zm0 12a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
-                <span>Google Maps</span>
-            </a>
-            <a href="https://waze.com/ul/hw283gpprx" target="_blank" rel="noopener" class="nav-app">
-                <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" stroke="#222" stroke-width="2.4" d="M24 7c9.5 0 17 6.8 17 15.5 0 5.7-3.2 10.4-8.2 12.9-1 3.4-4.6 5-8.8 5-4.9 0-8.7-1.9-10.7-4.8C9.5 35.4 7 33 7 30.6c2.5-.5 3.6-2.3 3.8-6.4C11.4 14.4 17.2 7 24 7z"/><circle cx="19" cy="21" r="2" fill="#222"/><circle cx="29" cy="21" r="2" fill="#222"/><path d="M18 27c3 3.4 9 3.4 12 0" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="41" r="3.6" fill="#222"/><circle cx="31" cy="41" r="3.6" fill="#222"/></svg>
-                <span>Waze</span>
-            </a>
-            <button type="button" class="nav-app" id="calendar-btn">
-                <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="33" rx="4" fill="#fff" stroke="#d3a13f" stroke-width="2.4"/><path d="M6 17h36" stroke="#d3a13f" stroke-width="2.4"/><path d="M15 5v8M33 5v8" stroke="#35471c" stroke-width="2.6" stroke-linecap="round"/><text x="24" y="36" text-anchor="middle" font-family="Alice,serif" font-size="15" fill="#35471c">19</text></svg>
-                <span>Simpan Tarikh</span>
-            </button>
-        </div>
-        <img class="garland garland-bottom roses" src="img/rose-border.svg" alt="">
+    <!-- ===== PAGE 3: invitation details ===== -->
+    <section class="board paper" aria-label="Butiran majlis">
+        <img class="L fade" src="img/canva/details.webp" style="--x:16;--y:11;--w:328"
+             alt="Assalamualaikum warahmatullahi wabarakatuh. Dengan nama Allah yang Maha Pengasih lagi Maha Penyayang, kami Roffi bin Muda &amp; Noraizan binti Kamaruddin dengan penuh kesyukuran mempersilakan Dato’ | Datin | Tuan | Puan | Encik | Cik seisi keluarga hadir ke majlis perkahwinan Puteri kami Nur Ain Izzati binti Roffi &amp; Muhammad Emir Syahmi bin Zainal Abideen. Tarikh: Ahad, 19 September 2027. Waktu: 11:00 AM - 3:30 PM. Tempat: The Urban Kuala Lumpur, 306, Jln Ampang, Kampung Berembang, 55000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur.">
+        <a class="L hotspot" href="https://share.google/yHIHlGhgd9kBvH6NE" target="_blank" rel="noopener" aria-label="Buka lokasi dalam Google Maps" style="--x:110;--y:594;--w:64;--h:48"></a>
+        <a class="L hotspot" href="https://waze.com/ul/hw283gpprx" target="_blank" rel="noopener" aria-label="Buka lokasi dalam Waze" style="--x:199;--y:594;--w:54;--h:48"></a>
+        <img class="L" src="img/canva/roses.webp" alt="" style="--x:-8;--y:644;--w:377">
     </section>
 
-    <!-- ===== 05. PROGRAMME, RSVP & WISHES ===== -->
-    <section class="page page-programme" id="aturcara">
-        <h2 class="reveal">Atur Cara Majlis</h2>
-        <ol class="programme reveal">
-            <li><time>11:00 AM</time><i>-</i><span>Kehadiran Tetamu</span></li>
-            <li><time>12:30 PM</time><i>-</i><span>Ketibaan Pengantin</span></li>
-            <li><time>1:30 PM</time><i>-</i><span>Makan Beradab</span></li>
-            <li><time>3:30 PM</time><i>-</i><span>Majlis Berakhir</span></li>
-        </ol>
-
-        <button type="button" class="btn-gold reveal" id="rsvp-open">Sahkan Kehadiran</button>
-
-        <div class="wishes reveal">
-            <h2>Ucapan Tetamu</h2>
-            <p class="rsvp-stats" id="rsvp-stats"></p>
-            <ul id="wish-list"><li class="wish-empty">Jadilah yang pertama menghantar ucapan.</li></ul>
-        </div>
-
-        <p class="closing reveal">Terima kasih</p>
-        <p class="closing-names reveal">Ain &amp; Emir</p>
-        <img class="garland garland-bottom roses" src="img/rose-border.svg" alt="">
+    <!-- ===== PAGE 4: programme + RSVP ===== -->
+    <section class="board paper" aria-label="Atur cara majlis">
+        <img class="L fade" src="img/canva/programme.webp" style="--x:75;--y:27;--w:210"
+             alt="Atur Cara Majlis: 11:00 AM Kehadiran Tetamu, 12:30 PM Ketibaan Pengantin, 1:30 PM Makan Beradab, 3:30 PM Majlis Berakhir.">
+        <a class="L hotspot rsvp" id="rsvp" href="https://tally.so/r/vXezq4" target="_blank" rel="noopener"
+           aria-label="Sahkan Kehadiran" style="--x:97;--y:246;--w:166;--h:40"></a>
+        <img class="L" src="img/canva/roses.webp" alt="" style="--x:-8;--y:631;--w:377">
     </section>
 </main>
 
-<!-- ===== 06. RSVP MODAL ===== -->
-<dialog id="rsvp-modal" aria-labelledby="rsvp-title">
-    <form id="rsvp-form" method="dialog" novalidate>
-        <button type="button" class="modal-close" id="rsvp-close" aria-label="Tutup">×</button>
-        <h2 id="rsvp-title">Sahkan Kehadiran</h2>
-        <label>Nama
-            <input name="nama" maxlength="100" required autocomplete="name">
-        </label>
-        <fieldset>
-            <legend>Kehadiran</legend>
-            <label class="choice"><input type="radio" name="kehadiran" value="Hadir" required> Hadir</label>
-            <label class="choice"><input type="radio" name="kehadiran" value="Tidak Hadir"> Tidak Hadir</label>
-        </fieldset>
-        <label id="jumlah-wrap">Bilangan tetamu
-            <select name="jumlah">
-                <option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option>
-                <option value="4">4 orang</option><option value="5">5 orang</option>
-            </select>
-        </label>
-        <label>Ucapan
-            <textarea name="ucapan" rows="3" maxlength="1000" placeholder="Tahniah dan selamat pengantin baru…"></textarea>
-        </label>
-        <p class="form-msg" id="rsvp-msg" role="status"></p>
-        <button type="submit" class="btn-gold" id="rsvp-submit">Hantar</button>
-    </form>
-</dialog>
-
-<!-- ===== 07. SAVE THE DATE MODAL ===== -->
-<dialog id="cal-modal" aria-label="Simpan tarikh">
-    <div class="cal-box">
-        <button type="button" class="modal-close" data-close aria-label="Tutup">×</button>
-        <h2>Simpan Tarikh</h2>
-        <a class="btn-gold" id="gcal-link" target="_blank" rel="noopener">Google Calendar</a>
-        <button type="button" class="btn-outline" id="ics-link">Apple / Outlook (.ics)</button>
-    </div>
-</dialog>
-
-<!-- Firebase (RSVP + guest wishes). Configure in firebase-rsvp.js -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="firebase-rsvp.js"></script>
+<script async src="https://tally.so/widgets/embed.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

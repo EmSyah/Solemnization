@@ -1,29 +1,20 @@
 # Walimatulurus Ain & Emir: digital invitation
 
-This is a static wedding invitation website built from the Canva design *Walimatulurus Ain & Emir*. Its structure and features (envelope opening, music, countdown, save-the-date, RSVP and guest wishes) are based on [moodychu/Wedding-Invitation-Adi-Mulia](https://github.com/moodychu/Wedding-Invitation-Adi-Mulia).
-It has no build step. Open `index.html` in a browser or publish the folder with GitHub Pages.
+Live site: https://emsyah.github.io/Solemnization/
+
+This is a static website built from the Canva design *Walimatulurus Ain & Emir*. Each section is a 360 × 720 artboard, the same size as the Canva pages. The layers exported from Canva sit at their Canva positions.
 
 ## Files
-| File | What it holds |
+| Path | What it is |
 |---|---|
-| `index.html` | All the text: names, parents, date, venue, programme, RSVP form |
-| `style.css` | Colours and fonts from the Canva design (green `#35471c`, gold `#d3a13f`) and the layout |
-| `script.js` | Envelope, YouTube background music (`MUSIC_YOUTUBE_ID`), countdown, calendar, RSVP and wishes |
-| `firebase-rsvp.js` | RSVP storage. Fill in `FIREBASE_CONFIG`, or the page stays in **demo mode** |
-| `database.rules.json` | Rules to paste into Firebase → Realtime Database → Rules |
-| `img/*.svg` | Watercolour flowers, garlands and splash background |
+| `index.html` | The four Canva pages. Each layer has `--x`, `--y` and `--w` set in Canva units |
+| `style.css` | Artboard scaling (`--u` = 1 Canva unit) and the envelope opening screen |
+| `script.js` | Envelope, YouTube background music (`MUSIC_YOUTUBE_ID`) and the Tally RSVP popup (`TALLY_FORM_ID`) |
+| `img/canva/` | Optimised layers with transparent backgrounds, used by the site |
+| `design/` | The original PNG exports from Canva (1.png–10.png) |
 
-## Use your Canva flowers instead
-The flower art in `img/` is drawn in SVG. To use the original Canva artwork instead, export each flower group from Canva as a **PNG with a transparent background**. Put the files in `img/` and change the `src` of the matching `<img class="garland …">` or `<img class="bouquet …">` in `index.html`.
+## RSVP
+**Sahkan Kehadiran** opens the Tally form https://tally.so/r/vXezq4 as a popup. If the popup script is blocked, the form opens in a new tab. Replies are in your Tally dashboard.
 
-## Turn on RSVP
-1. Go to https://console.firebase.google.com, create a project, then open Build → Realtime Database → Create (region `asia-southeast1`).
-2. Open Rules, paste in `database.rules.json` and click Publish.
-3. Open Project settings → Your apps → Web, register an app and copy the config into `FIREBASE_CONFIG` in `firebase-rsvp.js`.
-4. Send a test RSVP and check that it appears under `rsvps` in the Data tab.
-
-Anyone can read RSVP names and wishes, because they are shown on the page.
-
-## Publish on GitHub Pages
-Push this folder to a repository, then go to Settings → Pages → Deploy from a branch → `main` / root.
-After that, set the full address in the `og:` meta tags in `index.html` so the WhatsApp link preview works. You can also add an `img/share-preview.jpg` (1200×630) image.
+## Changing the design
+Edit the design in Canva, export the changed layer as PNG and replace it in `design/`. Then make the matching file in `img/canva/` again, either with any background-remover tool saving as `.webp`/`.png`, or by asking Claude.
