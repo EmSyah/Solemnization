@@ -36,9 +36,10 @@ button { font: inherit; cursor: pointer; }
     left: calc(-151 * var(--u)); top: calc(var(--top) - 111 * var(--u)); width: calc(663 * var(--u));
 }
 .cover-board { position: absolute; left: 0; right: 0; top: var(--top); height: calc(720 * var(--u)); }
-.cover-garland { position: absolute; left: calc(-50 * var(--u)); width: calc(460 * var(--u)); max-width: none; pointer-events: none; }
-.cover-garland.top { top: calc(-69 * var(--u)); transform: rotate(180deg); }
-.cover-garland.bottom { left: calc(-110 * var(--u)); width: calc(600 * var(--u)); bottom: calc(-74 * var(--u)); }
+.cover-garland { position: absolute; max-width: none; pointer-events: none; }
+.cover-garland.top { left: calc(-50 * var(--u)); top: calc(-62.2 * var(--u)); width: calc(460 * var(--u)); }
+/* bottom flowers keep their Canva page coordinates, anchored to the bottom of the screen */
+.cover-flowers { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(720 * var(--u)); pointer-events: none; }
 .cover-hint {
     text-align: center; font-family: var(--sans); font-weight: 600; color: #6b5d4f;
     font-size: calc(10 * var(--u)); letter-spacing: .22em; text-transform: uppercase;
@@ -76,20 +77,11 @@ button { font: inherit; cursor: pointer; }
     width: calc(var(--w) * var(--u)); height: auto;
     max-width: none; user-select: none; -webkit-user-drag: none;
 }
-.L.box { height: calc(var(--h) * var(--u)); object-fit: contain; transform: rotate(var(--r, 0deg)) scaleX(var(--flip, 1)); }
-.L.rot180 { transform: rotate(180deg); }
+.L.box { height: calc(var(--h) * var(--u)); object-fit: contain; transform: rotate(var(--r, 0deg)) scale(var(--flip, 1), var(--flipy, 1)); }
 .hotspot { height: calc(var(--h) * var(--u)); border-radius: calc(10 * var(--u)); -webkit-tap-highlight-color: transparent; }
 .hotspot:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .hotspot.rsvp { padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 999px; transition: box-shadow .2s, transform .2s; }
 .hotspot.rsvp:hover { box-shadow: 0 0 0 3px rgba(211, 161, 63, .35); }
-
-/* "DENGARKAN ALUNAN KASIH" (plays the music) */
-.tagline {
-    margin: 0; text-align: center;
-    transform: rotate(-9deg); transform-origin: center;
-    font-family: 'Alice', serif; font-weight: 700; color: #e31919;
-    font-size: calc(6.4 * var(--u)); letter-spacing: .02em; line-height: 1;
-}
 
 /* ---------- Page 4: countdown + wishes (Canva colours and fonts) ---------- */
 .block { text-align: center; font-size: calc(11 * var(--u)); }
