@@ -1,37 +1,26 @@
 // ==========================================================
 // Walimatulurus Ain & Emir: page behaviour
 // ==========================================================
-const MUSIC_YOUTUBE_ID = 'w9M9rvqVp9A';  // background song from the Canva design
-
 const $ = s => document.querySelector(s);
 
-// ---------- Music (hidden YouTube player) ----------
-let ytPlayer = null, ytReady = false, wantMusic = false;
+// ---------- Music: "Jodoh Berdua" (Hafiz Hamidun), a file served with the site ----------
+// It starts from the tap on the cover, which every phone browser allows.
+const music = $('#bg-music');
 const musicBtn = $('#music-toggle');
+music.volume = 0.7;
+const syncBtn = () => musicBtn.classList.toggle('playing', !music.paused);
+music.addEventListener('play', syncBtn);
+music.addEventListener('pause', syncBtn);
 
-window.onYouTubeIframeAPIReady = () => {
-    ytPlayer = new YT.Player('yt-music', {
-        width: 1, height: 1, videoId: MUSIC_YOUTUBE_ID,
-        playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: MUSIC_YOUTUBE_ID, playsinline: 1 },
-        events: {
-            onReady: () => { ytReady = true; ytPlayer.setVolume(70); if (wantMusic) ytPlayer.playVideo(); },
-            onStateChange: e => musicBtn.classList.toggle('playing', e.data === YT.PlayerState.PLAYING)
-        }
-    });
-};
-(() => {
-    const tag = document.createElement('script');
-    tag.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(tag);
-})();
-
-function playMusic() { wantMusic = true; if (ytReady) ytPlayer.playVideo(); }
-function toggleMusic() {
-    if (!ytReady) return playMusic();
-    if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) { ytPlayer.pauseVideo(); wantMusic = false; }
-    else playMusic();
-}
+function playMusic() { const p = music.play(); if (p) p.catch(() => {}); }
+function toggleMusic() { music.paused ? playMusic() : music.pause(); }
 musicBtn.addEventListener('click', toggleMusic);
+// pause while the guest is in another app or tab, resume when they come back
+let resumeOnReturn = false;
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { resumeOnReturn = !music.paused; music.pause(); }
+    else if (resumeOnReturn) playMusic();
+});
 
 // ---------- Opening cover (Canva page 1) ----------
 (() => {
