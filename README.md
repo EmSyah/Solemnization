@@ -9,7 +9,9 @@ This is a static website built from the Canva design *Walimatulurus Ain & Emir*.
 |---|---|
 | `index.html` | The four Canva pages. Each layer has `--x`, `--y` and `--w` set in Canva units |
 | `style.css` | Artboard scaling (`--u` = 1 Canva unit) and the envelope opening screen |
-| `script.js` | Envelope, YouTube background music (`MUSIC_YOUTUBE_ID`) and the Tally RSVP popup (`TALLY_FORM_ID`) |
+| `script.js` | Opening cover (Canva page 1), countdown, YouTube background music (`MUSIC_YOUTUBE_ID`) and the Tally RSVP popup (`TALLY_FORM_ID`) |
+| `wishes.js` | "Ucapan & Doa" wishes box. Fill in `FIREBASE_CONFIG` to save and show wishes; until then it opens the Tally form |
+| `database.rules.json` | Paste into Firebase → Realtime Database → Rules |
 | `img/canva/` | Optimised layers with transparent backgrounds, used by the site |
 | `design/` | The original PNG exports from Canva (1.png–10.png) |
 
