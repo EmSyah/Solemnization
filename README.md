@@ -2,7 +2,7 @@
 
 **Live site:** https://emsyah.github.io/Solemnization/
 
-A digital wedding invitation for Nur Ain Izzati & Muhammad Emir Syahmi, held on Ahad, 19 September 2027, at The Urban Kuala Lumpur.
+A Digital Wedding Invitation Project 
 
 ## How it was made
 - **Design in Canva:** I designed every page of the invitation myself in Canva: the cover, the title page, the invitation details and the programme. The site shows my Canva pages as they are.
