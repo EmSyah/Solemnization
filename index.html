@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Alice&family=Great+Vibes&family=Josefin+Sans:wght@600&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="img/canva/cover.webp">
-    <link rel="stylesheet" href="style.css?v=12">
+    <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body class="locked">
 
@@ -48,38 +48,41 @@
              alt="Walimatulurus Ain &amp; Emir. “Dan Kami Menciptakan Kamu Berpasang-Pasangan” (An-Naba’ : 8). Ahad, 19 September, 11:00 AM">
     </section>
 
-    <!-- ===== PAGE 3: invitation details ===== -->
-    <section class="board paper" aria-label="Butiran majlis" style="--ph:770">
-        <img class="L fade" src="img/canva/details.webp" style="--x:16;--y:11;--w:328"
+    <!-- ===== PAGE 3: invitation details (full Canva page) + map links ===== -->
+    <section class="board" aria-label="Butiran majlis" style="--ph:509.1">
+        <img class="L" src="img/canva/page3.webp" style="--x:0;--y:0;--w:360"
              alt="Assalamualaikum warahmatullahi wabarakatuh. Dengan nama Allah yang Maha Pengasih lagi Maha Penyayang, kami Roffi bin Muda &amp; Noraizan binti Kamaruddin dengan penuh kesyukuran mempersilakan Dato’ | Datin | Tuan | Puan | Encik | Cik seisi keluarga hadir ke majlis perkahwinan Puteri kami Nur Ain Izzati binti Roffi &amp; Muhammad Emir Syahmi bin Zainal Abideen. Tarikh: Ahad, 19 September 2027. Waktu: 11:00 AM - 3:30 PM. Tempat: The Urban Kuala Lumpur, 306, Jln Ampang, Kampung Berembang, 55000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur.">
-        <a class="L hotspot" href="https://share.google/yHIHlGhgd9kBvH6NE" target="_blank" rel="noopener" aria-label="Buka lokasi dalam Google Maps" style="--x:110;--y:594;--w:64;--h:48"></a>
-        <a class="L hotspot" href="https://waze.com/ul/hw283gpprx" target="_blank" rel="noopener" aria-label="Buka lokasi dalam Waze" style="--x:199;--y:594;--w:54;--h:48"></a>
+        <a class="L hotspot" href="https://share.google/yHIHlGhgd9kBvH6NE" target="_blank" rel="noopener" aria-label="Buka lokasi dalam Google Maps" style="--x:139;--y:404;--w:44;--h:34"></a>
+        <a class="L hotspot" href="https://waze.com/ul/hw283gpprx" target="_blank" rel="noopener" aria-label="Buka lokasi dalam Waze" style="--x:200;--y:404;--w:36;--h:34"></a>
     </section>
 
-    <!-- ===== PAGE 4: programme + RSVP + countdown + wishes ===== -->
-    <section class="board paper tall" aria-label="Atur cara majlis" style="--ph:900">
-        <img class="L fade" src="img/canva/programme.webp" style="--x:75;--y:27;--w:210"
+    <!-- ===== PAGE 4: programme (Canva) + RSVP + countdown + wishes, closed by the Canva flower border ===== -->
+    <section class="board page4" aria-label="Atur cara majlis">
+        <img class="p4-top" src="img/canva/page4-top.webp"
              alt="Atur Cara Majlis: 11:00 AM Kehadiran Tetamu, 12:30 PM Ketibaan Pengantin, 1:30 PM Makan Beradab, 3:30 PM Majlis Berakhir.">
-        <button type="button" class="L hotspot rsvp" id="rsvp" aria-label="Sahkan Kehadiran" style="--x:96.5;--y:250;--w:158.3;--h:33.8"></button>
+        <button type="button" class="L hotspot rsvp" id="rsvp" aria-label="Sahkan Kehadiran" style="--x:61.1;--y:281.8;--w:224.6;--h:48.1"></button>
 
-        <!-- Countdown -->
-        <div class="L block fade" style="--x:30;--y:326;--w:300">
-            <h2 class="c-title">Menghitung Hari</h2>
-            <div class="countdown" aria-live="polite">
-                <div><b id="cd-days">0</b><small>Hari</small></div>
-                <div><b id="cd-hours">00</b><small>Jam</small></div>
-                <div><b id="cd-mins">00</b><small>Minit</small></div>
-                <div><b id="cd-secs">00</b><small>Saat</small></div>
+        <div class="p4-content">
+            <!-- Countdown -->
+            <div class="block fade">
+                <h2 class="c-title">Menghitung Hari</h2>
+                <div class="countdown" aria-live="polite">
+                    <div><b id="cd-days">0</b><small>Hari</small></div>
+                    <div><b id="cd-hours">00</b><small>Jam</small></div>
+                    <div><b id="cd-mins">00</b><small>Minit</small></div>
+                    <div><b id="cd-secs">00</b><small>Saat</small></div>
+                </div>
+            </div>
+
+            <!-- Guest wishes (live from Firebase, written through the RSVP form) -->
+            <div class="block fade">
+                <h2 class="c-title">Ucapan Tetamu</h2>
+                <ul id="wish-list" class="wish-list" aria-label="Ucapan tetamu" tabindex="0">
+                    <li class="empty">Belum ada ucapan. Jadilah yang pertama!</li>
+                </ul>
             </div>
         </div>
-
-        <!-- Guest wishes (live from Firebase, written through the RSVP form) -->
-        <div class="L block fade" style="--x:30;--y:440;--w:300">
-            <h2 class="c-title">Ucapan Tetamu</h2>
-            <ul id="wish-list" class="wish-list" aria-label="Ucapan tetamu" tabindex="0">
-                <li class="empty">Belum ada ucapan. Jadilah yang pertama!</li>
-            </ul>
-        </div>
+        <img class="p4-bottom" src="img/canva/page4-bottom.webp" alt="">
     </section>
 </main>
 
