@@ -35,6 +35,14 @@ button { font: inherit; cursor: pointer; }
 .letter { position: absolute; left: 50%; width: var(--lw); max-width: none; transform: translateX(-50%); pointer-events: none; }
 .letter.top { top: 0; }
 .letter.bottom { bottom: 0; }
+/* extra flowers: sized and placed in letter units so they follow the wreath */
+.deco { position: absolute; max-width: none; pointer-events: none; transform-origin: var(--o, 50% 100%); animation: sway 7s ease-in-out infinite alternate; }
+.d-peach { left: calc(var(--lw) * -0.06); top: calc(50% - var(--lw) * 0.50); width: calc(var(--lw) * 0.22); --rot: 22deg; --o: 0 100%; }
+.d-peony { right: calc(var(--lw) * -0.07); top: calc(50% - var(--lw) * 0.46); width: calc(var(--lw) * 0.17); --rot: -12deg; --o: 100% 50%; animation-delay: -2s; }
+.d-lily  { right: calc(var(--lw) * -0.05); top: calc(50% + var(--lw) * 0.14); width: calc(var(--lw) * 0.16); --rot: -18deg; --o: 100% 100%; animation-delay: -4s; }
+.d-roses { left: calc(var(--lw) * -0.06); top: calc(50% + var(--lw) * 0.25); width: calc(var(--lw) * 0.20); --rot: 14deg; --o: 0 100%; animation-delay: -5s; }
+@keyframes sway { from { transform: rotate(var(--rot)); } to { transform: rotate(calc(var(--rot) + 3deg)); } }
+@media (prefers-reduced-motion: reduce) { .deco { animation: none; transform: rotate(var(--rot)); } }
 .letter-mid { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; }
 .letter.middle { position: relative; display: block; left: 0; transform: none; margin-left: calc((100% - var(--lw)) / 2); }   /* centred even when wider than the screen */
 .cover-hint {
