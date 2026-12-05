@@ -6,11 +6,13 @@
 // The database rules are in database.rules.json (Realtime Database → Rules).
 // ==========================================================
 const FIREBASE_CONFIG = {
-    apiKey: '',
-    authDomain: '',
+    apiKey: 'AIzaSyD_gJJM2j07P_zVUA7KwOqe_NOEBn8wjr0',
+    authDomain: 'solemnization.firebaseapp.com',
     databaseURL: 'https://solemnization-default-rtdb.asia-southeast1.firebasedatabase.app',
     projectId: 'solemnization',
-    appId: ''
+    storageBucket: 'solemnization.firebasestorage.app',
+    messagingSenderId: '687334790579',
+    appId: '1:687334790579:web:b97112f09d11e04ff6e7c6'
 };
 
 (() => {
