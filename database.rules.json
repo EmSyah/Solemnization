@@ -1,0 +1,20 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rsvps": {
+      ".read": true,
+      ".indexOn": ["timestamp"],
+      "$id": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['nama', 'kehadiran', 'jumlah', 'ucapan', 'timestamp'])",
+        "nama": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100" },
+        "kehadiran": { ".validate": "newData.val() === 'Hadir' || newData.val() === 'Tidak Hadir'" },
+        "jumlah": { ".validate": "newData.isNumber() && ((newData.parent().child('kehadiran').val() === 'Hadir' && newData.val() >= 1 && newData.val() <= 5) || (newData.parent().child('kehadiran').val() === 'Tidak Hadir' && newData.val() === 0))" },
+        "ucapan": { ".validate": "newData.isString() && newData.val().length <= 1000" },
+        "timestamp": { ".validate": "newData.isNumber() && newData.val() === now" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
