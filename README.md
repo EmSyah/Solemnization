@@ -1,4 +1,4 @@
-# Walimatulurus Ain & Emir: digital wedding invitation
+# Digital Wedding Invitation Project
 
 **Live site:** https://emsyah.github.io/Solemnization/
 
