@@ -72,11 +72,24 @@ button { font: inherit; cursor: pointer; }
         url(img/canva/template-bottom.webp) bottom center / 100% auto no-repeat,
         #fffcfb;
 }
-/* page 4: the Canva page is split under the RSVP button; its own background colour continues between the halves */
-.board.page4 { height: auto; background: url(img/canva/page4-mid.webp) center / 100% 100%; }
-.page4 > img { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; }
-.p4-content { position: relative; z-index: 1; display: grid; gap: calc(30 * var(--u)); padding: 0 calc(30 * var(--u)); margin-top: calc(-6 * var(--u)); }
-.page4 .p4-bottom { margin-top: calc(-70 * var(--u)); }   /* the border's empty top edge sits behind the last section */
+/* page 4: the Canva page background (text removed) with the programme, RSVP, countdown and wishes as centred text.
+   It grows with the wishes; the flower border always closes the page. */
+.board.page4 {
+    height: auto; min-height: calc(509.1 * var(--u));
+    display: flex; flex-direction: column; justify-content: center; gap: calc(30 * var(--u));
+    padding: calc(42 * var(--u)) calc(36 * var(--u)) calc(100 * var(--u));
+    background:
+        url(img/canva/page4-top.webp) top center / 100% auto no-repeat,
+        url(img/canva/page4-bottom.webp) bottom center / 100% auto no-repeat,
+        url(img/canva/page4-mid.webp) center / 100% 100%;
+}
+.p4-title { margin: 0 0 calc(16 * var(--u)); font: 400 calc(19 * var(--u)) 'Gloock', Georgia, serif; color: var(--green); }
+.programme { display: grid; gap: calc(11 * var(--u)); margin: 0 auto calc(20 * var(--u)); width: max-content; }
+.programme div { display: grid; grid-template-columns: calc(64 * var(--u)) calc(18 * var(--u)) calc(118 * var(--u)); align-items: baseline; }
+.programme dt { grid-column: 1; grid-row: 1; font: 400 calc(11.5 * var(--u)) 'Gloock', Georgia, serif; color: var(--green); text-align: right; }
+.programme div::after { content: "-"; grid-column: 2; grid-row: 1; text-align: center; font-family: 'Gloock', Georgia, serif; color: var(--green); }
+.programme dd { margin: 0; grid-column: 3; grid-row: 1; font-size: calc(12.5 * var(--u)); color: var(--gold); text-align: left; }
+.rsvp-btn { padding: calc(9 * var(--u)) calc(34 * var(--u)); font-size: calc(14 * var(--u)); }
 .L {
     position: absolute; display: block; margin: 0;
     left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u));
@@ -92,7 +105,7 @@ button { font: inherit; cursor: pointer; }
 
 /* ---------- Page 4: countdown + wishes (Canva colours and fonts) ---------- */
 .block { text-align: center; font-size: calc(11 * var(--u)); }
-.c-title { margin: 0 0 calc(12 * var(--u)); font-size: calc(13.3 * var(--u)); font-weight: 700; color: var(--green); }
+.c-title { margin: 0 0 calc(12 * var(--u)); font: 400 calc(15 * var(--u)) 'Gloock', Georgia, serif; color: var(--green); }
 .countdown { display: flex; justify-content: center; gap: calc(9 * var(--u)); }
 .countdown div {
     width: calc(56 * var(--u)); padding: calc(8 * var(--u)) 0 calc(6 * var(--u));

@@ -16,9 +16,9 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23a51d24'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-style='italic' font-size='26' fill='%23e6c06a'>A&amp;E</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alice&family=Great+Vibes&family=Josefin+Sans:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alice&family=Gloock&family=Great+Vibes&family=Josefin+Sans:wght@600&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="img/canva/cover.webp">
-    <link rel="stylesheet" href="style.css?v=13">
+    <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body class="locked">
 
@@ -58,31 +58,35 @@
 
     <!-- ===== PAGE 4: programme (Canva) + RSVP + countdown + wishes, closed by the Canva flower border ===== -->
     <section class="board page4" aria-label="Atur cara majlis">
-        <img class="p4-top" src="img/canva/page4-top.webp"
-             alt="Atur Cara Majlis: 11:00 AM Kehadiran Tetamu, 12:30 PM Ketibaan Pengantin, 1:30 PM Makan Beradab, 3:30 PM Majlis Berakhir.">
-        <button type="button" class="L hotspot rsvp" id="rsvp" aria-label="Sahkan Kehadiran" style="--x:61.1;--y:281.8;--w:224.6;--h:48.1"></button>
+        <div class="block fade">
+            <h2 class="p4-title">Atur Cara Majlis</h2>
+            <dl class="programme">
+                <div><dt>11:00 AM</dt><dd>Kehadiran Tetamu</dd></div>
+                <div><dt>12:30 PM</dt><dd>Ketibaan Pengantin</dd></div>
+                <div><dt>1:30 PM</dt><dd>Makan Beradab</dd></div>
+                <div><dt>3:30 PM</dt><dd>Majlis Berakhir</dd></div>
+            </dl>
+            <button type="button" class="pill rsvp-btn" id="rsvp">Sahkan Kehadiran</button>
+        </div>
 
-        <div class="p4-content">
-            <!-- Countdown -->
-            <div class="block fade">
-                <h2 class="c-title">Menghitung Hari</h2>
-                <div class="countdown" aria-live="polite">
-                    <div><b id="cd-days">0</b><small>Hari</small></div>
-                    <div><b id="cd-hours">00</b><small>Jam</small></div>
-                    <div><b id="cd-mins">00</b><small>Minit</small></div>
-                    <div><b id="cd-secs">00</b><small>Saat</small></div>
-                </div>
-            </div>
-
-            <!-- Guest wishes (live from Firebase, written through the RSVP form) -->
-            <div class="block fade">
-                <h2 class="c-title">Ucapan Tetamu</h2>
-                <ul id="wish-list" class="wish-list" aria-label="Ucapan tetamu" tabindex="0">
-                    <li class="empty">Belum ada ucapan. Jadilah yang pertama!</li>
-                </ul>
+        <!-- Countdown -->
+        <div class="block fade">
+            <h2 class="c-title">Menghitung Hari</h2>
+            <div class="countdown" aria-live="polite">
+                <div><b id="cd-days">0</b><small>Hari</small></div>
+                <div><b id="cd-hours">00</b><small>Jam</small></div>
+                <div><b id="cd-mins">00</b><small>Minit</small></div>
+                <div><b id="cd-secs">00</b><small>Saat</small></div>
             </div>
         </div>
-        <img class="p4-bottom" src="img/canva/page4-bottom.webp" alt="">
+
+        <!-- Guest wishes (live from Firebase, written through the RSVP form) -->
+        <div class="block fade">
+            <h2 class="c-title">Ucapan Tetamu</h2>
+            <ul id="wish-list" class="wish-list" aria-label="Ucapan tetamu" tabindex="0">
+                <li class="empty">Belum ada ucapan. Jadilah yang pertama!</li>
+            </ul>
+        </div>
     </section>
 </main>
 
