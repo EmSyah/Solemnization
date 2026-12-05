@@ -1,25 +1,42 @@
-# Walimatulurus Ain & Emir: digital invitation
+# Walimatulurus Ain & Emir: digital wedding invitation
 
-Live site: https://emsyah.github.io/Solemnization/
+**Live site:** https://emsyah.github.io/Solemnization/
 
-This is a static website built from the Canva design *Walimatulurus Ain & Emir*. Each section is a 360 × 720 artboard, the same size as the Canva pages. The layers exported from Canva sit at their Canva positions.
+A digital wedding invitation for Nur Ain Izzati & Muhammad Emir Syahmi, held on Ahad, 19 September 2027, at The Urban Kuala Lumpur.
+
+## How it was made
+- **Design in Canva:** I designed every page of the invitation myself in Canva: the cover, the title page, the invitation details and the programme. The site shows my Canva pages as they are.
+- **Built with Claude:** I worked with Claude (Claude Code) to turn the Canva design into a website. Claude added the opening cover, background music, countdown, RSVP form and guest wishes. It also adjusted the layout for phone screens and published each change here.
+- **RSVP with Firebase:** RSVPs and guest wishes are saved in a Firebase Realtime Database. The database is free online on Firebase's no-cost Spark plan, which is plenty for a wedding.
+- **Hosted on GitHub Pages:** the site is static and also hosted for free.
+
+## What guests see
+1. **Cover:** my Canva cover with the wax-seal wreath. Tapping it opens the invitation and starts the song *Jodoh Berdua* (Hafiz Hamidun).
+2. **Walimatulurus:** names, verse and date.
+3. **Invitation details:** hosts, date, time and venue, with tappable Google Maps and Waze icons.
+4. **Atur Cara Majlis:** the programme and the **Sahkan Kehadiran** (RSVP) button. Below them are a live countdown to the wedding and the guest wishes (Ucapan Tetamu).
+
+## RSVP and guest wishes (Firebase)
+**Sahkan Kehadiran** opens a form with Nama, Kehadiran, Bilangan tetamu and Ucapan. Each reply is saved to Firebase Realtime Database under `rsvps`. Wishes then appear straight away on page 4 for everyone.
+
+- **Reading replies:** in the Firebase console, go to Realtime Database → Data → `rsvps`.
+- **Security rules:** `database.rules.json` holds the rules. Paste it into Realtime Database → Rules and click Publish.
+- **What guests can do:** they can add a reply but can't edit or delete one. Every field is checked, for example attendance must be *Hadir* or *Tidak Hadir* and the guest count must be 1–5.
+- **Configuration:** the Firebase web config lives in `rsvp.js` (`FIREBASE_CONFIG`). A Firebase web config isn't secret: the database rules are what protect the data.
 
 ## Files
 | Path | What it is |
 |---|---|
-| `index.html` | The four Canva pages. Each layer has `--x`, `--y` and `--w` set in Canva units |
-| `style.css` | Artboard scaling (`--u` = 1 Canva unit) and the envelope opening screen |
-| `script.js` | Opening cover (Canva page 1), countdown and YouTube background music (`MUSIC_YOUTUBE_ID`) |
-| `rsvp.js` | RSVP popup and live "Ucapan Tetamu" list, saved in Firebase (`FIREBASE_CONFIG`) |
-| `database.rules.json` | Paste into Firebase → Realtime Database → Rules |
-| `img/canva/` | Optimised layers with transparent backgrounds, used by the site |
-| `design/` | The original PNG exports from Canva (1.png–10.png) |
+| `index.html` | The invitation pages, RSVP popup and scripts |
+| `style.css` | Layout, which scales the Canva pages to the phone width |
+| `script.js` | Opening cover, background music and countdown |
+| `rsvp.js` | RSVP form and live guest wishes (Firebase) |
+| `database.rules.json` | Firebase Realtime Database security rules |
+| `music/` | Background song (MP3) |
+| `img/canva/` | Optimised images of the Canva pages that the site uses |
+| `design/` | The original page exports from Canva |
 
-## RSVP and guest wishes
-This works the same way as the sample invitation. **Sahkan Kehadiran** opens a popup (Nama, Kehadiran, Bilangan tetamu, Ucapan) that saves to Firebase Realtime Database under `rsvps`. Wishes appear live on page 4.
-- Paste `database.rules.json` into Firebase → Realtime Database → Rules and click Publish.
-- Replies are in Firebase → Realtime Database → Data → `rsvps`.
-- Anyone can read names, attendance and wishes, because they are shown on the page. Guests can't edit or delete replies.
-
-## Changing the design
-Edit the design in Canva, export the changed layer as PNG and replace it in `design/`. Then make the matching file in `img/canva/` again, either with any background-remover tool saving as `.webp`/`.png`, or by asking Claude.
+## Updating the design
+1. Edit the page in Canva and download it as PNG.
+2. Put the downloaded file in `design/`.
+3. Ask Claude to update the matching image in `img/canva/` and publish the change.
