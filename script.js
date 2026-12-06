@@ -30,6 +30,9 @@ document.addEventListener('visibilitychange', () => {
         if (opened) return; opened = true;
         playMusic();
         cover.classList.add('opened');
+        startPetals();
+        setTimeout(() => $('.reveal').classList.add('in'), 350);      // page 2 blooms in behind the fading cover
+        setTimeout(startReveals, 1200);
         setTimeout(() => {
             document.body.classList.remove('locked');
             musicBtn.hidden = false;
@@ -53,8 +56,22 @@ document.addEventListener('visibilitychange', () => {
     tick(); setInterval(tick, 1000);
 })();
 
-// ---------- Reveal text layers on scroll ----------
-const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { threshold: 0.1 });
-document.querySelectorAll('.fade').forEach(el => io.observe(el));
+// ---------- Pages and sections float in as they scroll into view (after the cover opens) ----------
+function startReveals() {
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal:not(.in), .fade').forEach(el => io.observe(el));
+}
+
+// ---------- Falling petals ----------
+function startPetals() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const box = $('#petals'), rnd = (a, b) => a + Math.random() * (b - a);
+    for (let i = 0; i < 14; i++) {
+        const p = document.createElement('span');
+        p.className = 'petal';
+        p.style.cssText = `--x:${rnd(-5, 95)}%;--s:${rnd(9, 16)}px;--d:${rnd(10, 17)}s;--delay:${rnd(-6, 8)}s;--drift:${rnd(-60, 60)}px`;
+        box.append(p);
+    }
+}
