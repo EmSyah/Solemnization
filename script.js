@@ -66,7 +66,6 @@ function startReveals() {
 
 // ---------- Falling petals ----------
 function startPetals() {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const box = $('#petals'), rnd = (a, b) => a + Math.random() * (b - a);
     for (let i = 0; i < 14; i++) {
         const p = document.createElement('span');
