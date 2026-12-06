@@ -172,6 +172,18 @@ dialog::backdrop { background: rgba(60, 30, 35, .45); backdrop-filter: blur(2px)
 .fade.in .countdown div:nth-child(3) { transition-delay: .54s; }
 .fade.in .countdown div:nth-child(4) { transition-delay: .66s; }
 
+/* save the date */
+.save-label { margin: calc(16 * var(--u)) 0 calc(8 * var(--u)); font-family: var(--sans); font-size: calc(7.5 * var(--u)); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.save-date { display: flex; justify-content: center; gap: calc(8 * var(--u)); flex-wrap: wrap; }
+.cal-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: calc(6 * var(--u)) calc(13 * var(--u));
+    border: 1px solid rgba(169, 133, 62, .55); border-radius: 999px; background: rgba(255, 252, 248, .85);
+    color: var(--green); font-size: calc(10.5 * var(--u)); text-decoration: none; transition: background .2s, transform .2s;
+}
+.cal-btn::before { content: ""; width: 1.05em; height: 1.05em; background: currentColor; -webkit-mask: var(--cal-ico) center / contain no-repeat; mask: var(--cal-ico) center / contain no-repeat; }
+.cal-btn { --cal-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E"); }
+.cal-btn:active { background: #f6ead6; transform: scale(.97); }
+
 /* falling petals after the invitation opens */
 #petals { position: fixed; top: 0; bottom: 0; left: 50%; width: var(--page-w); transform: translateX(-50%); overflow: hidden; pointer-events: none; z-index: 30; }
 .petal {

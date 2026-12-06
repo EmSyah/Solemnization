@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ain & Emir//Walimatulurus//MS
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:walimatulurus-ain-emir-20270919@emsyah.github.io
+DTSTAMP:20261206T000000Z
+DTSTART:20270919T030000Z
+DTEND:20270919T073000Z
+SUMMARY:Walimatulurus Ain & Emir
+LOCATION:The Urban Kuala Lumpur\, 306\, Jln Ampang\, Kampung Berembang\, 5
+ 5000 Kuala Lumpur
+DESCRIPTION:Majlis perkahwinan Nur Ain Izzati & Muhammad Emir Syahmi.\n11:
+ 00 AM Kehadiran Tetamu\n12:00 PM Ketibaan Pengantin\n1:30 PM Makan Berad
+ ab\n3:30 PM Majlis Berakhir\n\nKad jemputan: https://emsyah.github.io/Sol
+ emnization/
+URL:https://emsyah.github.io/Solemnization/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Walimatulurus Ain & Emir esok
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
