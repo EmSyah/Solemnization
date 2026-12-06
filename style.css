@@ -189,8 +189,11 @@ dialog::backdrop { background: rgba(60, 30, 35, .45); backdrop-filter: blur(2px)
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .fade, .reveal, .fade:not(.in) .countdown div { opacity: 1; transform: none; }
-    .reveal > img.L { transform: none; filter: none; }
+    /* phones set to remove animations still get gentle fades, but nothing zooms, slides, spins or falls */
+    .reveal, .fade, .countdown div, .fade:not(.in) .countdown div { transform: none !important; }
+    .reveal > img.L { transform: none !important; filter: none !important; }
+    #cover.opened .cover-img { transform: translate(-50%, -50%) !important; filter: none !important; }
+    .cover-col::after { display: none; }
+    .cover-hint, .seal-pulse, #music-toggle * { animation: none !important; }
     #petals { display: none; }
 }
