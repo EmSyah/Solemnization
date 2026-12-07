@@ -44,6 +44,21 @@ document.addEventListener('visibilitychange', () => {
     cover.focus({ preventScroll: true });
 })();
 
+// ---------- Location buttons open the guest's own Maps / Waze app (page 3) ----------
+// The links themselves are Google's and Waze's universal links, which open the app when it is installed
+// and the website otherwise (iPhone, desktop). On Android an intent link opens the app directly and
+// falls back to the website without an error page when the app is missing.
+(() => {
+    if (!/Android/i.test(navigator.userAgent)) return;
+    const pkg = { gmaps: 'com.google.android.apps.maps', waze: 'com.waze' };
+    document.querySelectorAll('a[data-nav]').forEach(a => {
+        const web = new URL(a.href);
+        a.href = `intent://${web.host}${web.pathname}${web.search}#Intent;scheme=https;package=${pkg[a.dataset.nav]};` +
+                 `S.browser_fallback_url=${encodeURIComponent(web.href)};end`;
+        a.removeAttribute('target');
+    });
+})();
+
 // ---------- Countdown to 19 September 2027, 11:00 AM (Malaysia time) ----------
 (() => {
     const target = new Date('2027-09-19T11:00:00+08:00').getTime();
