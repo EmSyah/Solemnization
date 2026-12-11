@@ -140,7 +140,7 @@ dialog {
 }
 dialog::backdrop { background: rgba(60, 30, 35, .45); backdrop-filter: blur(2px); }
 #rsvp-form { position: relative; display: grid; gap: 10px; padding: 28px 22px 24px; text-align: center; }
-#rsvp-form h2 { margin: 0; font-family: var(--script); font-weight: 400; font-size: 38px; color: var(--green); }
+#rsvp-form h2 { margin: 6px 0 0; font: 400 26px/1.2 'Gloock', Georgia, serif; color: var(--green); }
 .modal-intro { margin: -4px 0 6px; font-size: 13.5px; color: var(--gold); }
 .modal-close { position: absolute; top: 6px; right: 8px; width: 36px; height: 36px; border: 0; background: none; font-size: 26px; line-height: 1; color: var(--gold); }
 #rsvp-form input, #rsvp-form select, #rsvp-form textarea {
@@ -151,6 +151,8 @@ dialog::backdrop { background: rgba(60, 30, 35, .45); backdrop-filter: blur(2px)
 #rsvp-form select:invalid { color: #b9a27a; }
 #rsvp-form ::placeholder { color: #b9a27a; }
 #rsvp-form :focus { outline: 2px solid rgba(211, 161, 63, .45); outline-offset: 0; }
+#rsvp-form .modal-close:focus { outline: 0; }
+#rsvp-form .modal-close:focus-visible { outline: 2px solid rgba(211, 161, 63, .45); }
 #rsvp-form .pill { margin-top: 4px; padding: 11px 40px; font-size: 16px; }
 .form-msg { margin: 0; min-height: 1.1em; font-size: 13px; color: #b23a3a; }
 .form-msg.ok { color: var(--green); }

@@ -54,7 +54,7 @@ const FIREBASE_CONFIG = {
             form.ucapan.value = mine.ucapan || '';
         }
         $('#rsvp-title').textContent = mine ? 'Kemaskini RSVP' : 'Sahkan Kehadiran';
-        $('.modal-intro').textContent = mine ? 'Anda telah menghantar RSVP. Ubah dan tekan Kemaskini.' : 'Mohon maklumkan kehadiran anda ke majlis kami.';
+        $('.modal-intro').textContent = mine ? 'Ubah maklumat anda di bawah jika perlu.' : 'Mohon maklumkan kehadiran anda ke majlis kami.';
         submitBtn.textContent = mine ? 'Kemaskini' : 'Hantar';
         showJumlah();
         modal.showModal();
