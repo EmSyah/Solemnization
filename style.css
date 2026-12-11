@@ -199,3 +199,18 @@ dialog::backdrop { background: rgba(60, 30, 35, .45); backdrop-filter: blur(2px)
     90%  { opacity: .75; }
     100% { transform: translate(calc(var(--drift) * -.4), 112vh) rotate(420deg); opacity: 0; }
 }
+
+/* this guest's own RSVP, remembered on their phone */
+.my-rsvp {
+    padding: calc(12 * var(--u)) calc(14 * var(--u)) calc(14 * var(--u)); text-align: center;
+    border: 1px solid rgba(169, 133, 62, .55); border-radius: calc(12 * var(--u)); background: rgba(255, 252, 248, .8);
+}
+.my-rsvp[hidden] { display: none; }
+.my-rsvp p { margin: 0; }
+.my-label { font-family: var(--sans); font-size: calc(7.5 * var(--u)); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.my-name { margin: calc(4 * var(--u)) 0 calc(6 * var(--u)) !important; font: 400 calc(17 * var(--u)) 'Gloock', Georgia, serif; color: var(--green); overflow-wrap: anywhere; }
+.my-status { display: flex; justify-content: center; align-items: center; gap: calc(6 * var(--u)); font-size: calc(11 * var(--u)); color: #6a5a45; }
+.my-badge { padding: calc(2 * var(--u)) calc(10 * var(--u)); border-radius: 999px; background: var(--green); color: #fffaf1; }
+.my-badge.no { background: #8a7a66; }
+.my-edit { margin-top: calc(10 * var(--u)); cursor: pointer; font-family: inherit; }
+.my-edit::before { display: none; }

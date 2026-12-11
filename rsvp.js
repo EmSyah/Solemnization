@@ -20,9 +20,47 @@ const FIREBASE_CONFIG = {
     const modal = $('#rsvp-modal'), form = $('#rsvp-form'), msg = $('#rsvp-msg'), submitBtn = $('#rsvp-submit');
     const list = $('#wish-list');
 
+    // ---------- this guest's RSVP, remembered on their phone ----------
+    // Saved in the browser after sending, so coming back (even weeks later) shows it again
+    // and the form opens already filled in. Sending again updates the same RSVP.
+    const KEY = 'rsvp-ain-emir';
+    let mine = null;
+    try { mine = JSON.parse(localStorage.getItem(KEY)); } catch { /* storage blocked */ }
+    const remember = v => {
+        mine = v;
+        try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch { /* storage blocked */ }
+        showMine();
+    };
+    function showMine() {
+        const card = $('#my-rsvp');
+        card.hidden = !mine;
+        if (!mine) return;
+        $('#my-name').textContent = mine.nama;
+        const badge = $('#my-badge');
+        badge.textContent = mine.kehadiran === 'Hadir' ? '✓ Hadir' : 'Tidak Hadir';
+        badge.classList.toggle('no', mine.kehadiran !== 'Hadir');
+        $('#my-count').textContent = mine.kehadiran === 'Hadir' ? `· ${mine.jumlah} orang` : '';
+    }
+    showMine();
+
     // ---------- popup ----------
     const showJumlah = () => { form.jumlah.hidden = form.kehadiran.value === 'Tidak Hadir'; };
-    $('#rsvp').addEventListener('click', () => { msg.textContent = ''; msg.className = 'form-msg'; modal.showModal(); });
+    function openForm() {
+        msg.textContent = ''; msg.className = 'form-msg';
+        if (mine) {
+            form.nama.value = mine.nama;
+            form.kehadiran.value = mine.kehadiran;
+            form.jumlah.value = mine.kehadiran === 'Hadir' ? String(mine.jumlah) : '';
+            form.ucapan.value = mine.ucapan || '';
+        }
+        $('#rsvp-title').textContent = mine ? 'Kemaskini RSVP' : 'Sahkan Kehadiran';
+        $('.modal-intro').textContent = mine ? 'Anda telah menghantar RSVP. Ubah dan tekan Kemaskini.' : 'Mohon maklumkan kehadiran anda ke majlis kami.';
+        submitBtn.textContent = mine ? 'Kemaskini' : 'Hantar';
+        showJumlah();
+        modal.showModal();
+    }
+    $('#rsvp').addEventListener('click', openForm);
+    $('#my-edit').addEventListener('click', openForm);
     $('#rsvp-close').addEventListener('click', () => modal.close());
     modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
     form.kehadiran.addEventListener('change', showJumlah);
@@ -59,13 +97,34 @@ const FIREBASE_CONFIG = {
         return;
     }
 
-    const db = firebase.initializeApp(FIREBASE_CONFIG).database();
+    const app = firebase.initializeApp(FIREBASE_CONFIG);
+    const db = app.database();
     const rsvps = db.ref('rsvps');
+
+    // Anonymous sign-in gives this phone a private ID, so only this phone can change its own RSVP.
+    // (Needs Authentication → Sign-in method → Anonymous turned on; without it RSVPs still work,
+    // a second send just becomes a new RSVP.)
+    let userP = null;
+    const getUser = () => userP || (userP = new Promise(resolve => {
+        if (!firebase.auth) return resolve(null);
+        const auth = app.auth();
+        const off = auth.onAuthStateChanged(u => {
+            off();
+            if (u) return resolve(u);
+            auth.signInAnonymously().then(c => resolve(c.user), err => { console.warn('Anonymous sign-in off:', err.code); resolve(null); });
+        });
+    }));
 
     rsvps.orderByChild('timestamp').on('value', snap => {
         const items = [];
         snap.forEach(c => { items.push(c.val()); });
         render(items);
+        // keep the remembered RSVP in step with the database (and forget it if the hosts deleted it)
+        if (mine) {
+            const c = snap.child(mine.id);
+            if (!c.exists()) remember(null);
+            else { const v = c.val(); remember({ id: mine.id, nama: v.nama, kehadiran: v.kehadiran, jumlah: v.jumlah, ucapan: v.ucapan }); }
+        }
     }, err => {
         console.error('Guest wishes could not load:', err.code);
         list.replaceChildren(Object.assign(document.createElement('li'), { className: 'empty', textContent: 'Ucapan tidak dapat dimuatkan buat masa ini.' }));
@@ -94,13 +153,22 @@ const FIREBASE_CONFIG = {
         if (!data.kehadiran) { msg.textContent = 'Sila pilih status kehadiran.'; return; }
         if (data.kehadiran === 'Hadir' && !(data.jumlah >= 1 && data.jumlah <= 5)) { msg.textContent = 'Sila pilih bilangan tetamu.'; return; }
 
+        const label = submitBtn.textContent;
         submitBtn.disabled = true; submitBtn.textContent = 'Menghantar…'; msg.textContent = '';
         try {
             await waitForConnection();
-            await rsvps.push(data);
+            const user = await getUser();
+            if (user) data.uid = user.uid;
+            let id = null;
+            if (mine && user) {
+                try { await rsvps.child(mine.id).set(data); id = mine.id; }   // update this phone's RSVP
+                catch (err) { if (!/permission/i.test(err.code || err.message)) throw err; }
+            }
+            if (!id) { id = rsvps.push().key; await rsvps.child(id).set(data); }
+            const updated = mine && id === mine.id;
+            remember({ id, nama: data.nama, kehadiran: data.kehadiran, jumlah: data.jumlah, ucapan: data.ucapan });
             msg.className = 'form-msg ok';
-            msg.textContent = 'Terima kasih! Maklum balas anda telah diterima.';
-            form.reset(); showJumlah();
+            msg.textContent = updated ? 'Terima kasih! RSVP anda telah dikemaskini.' : 'Terima kasih! Maklum balas anda telah diterima.';
             setTimeout(() => modal.close(), 2200);
         } catch (err) {
             console.error('RSVP failed:', err.code || err.message);
@@ -108,7 +176,7 @@ const FIREBASE_CONFIG = {
                 ? 'Maaf, RSVP tidak dapat dihantar. Sila hubungi tuan rumah.'
                 : (err.message.startsWith('Tiada') ? err.message : 'Maaf, RSVP tidak dapat dihantar. Sila cuba lagi.');
         } finally {
-            submitBtn.disabled = false; submitBtn.textContent = 'Hantar';
+            submitBtn.disabled = false; submitBtn.textContent = mine ? 'Kemaskini' : label;
         }
     });
 })();
