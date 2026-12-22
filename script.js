@@ -36,12 +36,24 @@ document.addEventListener('visibilitychange', () => {
         setTimeout(() => {
             document.body.classList.remove('locked');
             musicBtn.hidden = false;
+            $('#dock').hidden = false;
             cover.remove();
         }, 1700);
     }
     cover.addEventListener('click', open);
     cover.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
     cover.focus({ preventScroll: true });
+})();
+
+// ---------- Bottom bar: Kalendar / RSVP / Lokasi ----------
+(() => {
+    document.querySelectorAll('#dock [data-sheet]').forEach(b =>
+        b.addEventListener('click', () => $('#' + b.dataset.sheet).showModal()));
+    $('#dock-rsvp').addEventListener('click', () => $('#rsvp').click());   // the RSVP form from rsvp.js
+    document.querySelectorAll('dialog.sheet').forEach(d => {
+        d.querySelector('[data-close]').addEventListener('click', () => d.close());
+        d.addEventListener('click', e => { if (e.target === d) d.close(); });   // tap outside closes
+    });
 })();
 
 // ---------- Location buttons open the guest's own Maps / Waze app (page 3) ----------

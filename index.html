@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Alice&family=Gloock&family=Great+Vibes&family=Josefin+Sans:wght@600&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="img/canva/cover.webp">
-    <link rel="stylesheet" href="style.css?v=21">
+    <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body class="locked">
 
@@ -126,11 +126,53 @@
     </form>
 </dialog>
 
+<!-- ===== BOTTOM BAR: Kalendar / RSVP / Lokasi (shown after the cover opens) ===== -->
+<nav id="dock" aria-label="Menu jemputan" hidden>
+    <button type="button" data-sheet="sheet-cal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M16 14h0M8 17h2M12 17h2"/></svg>
+        <span>Kalendar</span>
+    </button>
+    <button type="button" id="dock-rsvp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5 12 4l8.5 5.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="m3.5 9.5 8.5 6 8.5-6"/></svg>
+        <span>RSVP</span>
+    </button>
+    <button type="button" data-sheet="sheet-loc">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+        <span>Lokasi</span>
+    </button>
+</nav>
+
+<!-- Kalendar sheet -->
+<dialog class="sheet" id="sheet-cal" aria-labelledby="sheet-cal-title">
+    <button type="button" class="modal-close" data-close aria-label="Tutup">×</button>
+    <h2 id="sheet-cal-title">Simpan Tarikh</h2>
+    <div class="sheet-date">
+        <span>Ahad</span><b>19</b><span>Sept 2027</span>
+    </div>
+    <p class="sheet-sub">11:00 AM – 3:30 PM</p>
+    <div class="sheet-btns">
+        <a class="sheet-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Walimatulurus+Ain+%26+Emir&amp;dates=20270919T030000Z/20270919T073000Z&amp;ctz=Asia%2FKuala_Lumpur&amp;location=The+Urban+Kuala+Lumpur%2C+306%2C+Jln+Ampang%2C+Kampung+Berembang%2C+55000+Kuala+Lumpur&amp;details=Majlis+perkahwinan+Nur+Ain+Izzati+%26+Muhammad+Emir+Syahmi.%0A11%3A00+AM+Kehadiran+Tetamu%0A12%3A00+PM+Ketibaan+Pengantin%0A1%3A30+PM+Makan+Beradab%0A3%3A30+PM+Majlis+Berakhir%0A%0AKad+jemputan%3A+https%3A%2F%2Femsyah.github.io%2FSolemnization%2F" target="_blank" rel="noopener">Google Calendar</a>
+        <a class="sheet-btn alt" href="walimatulurus-ain-emir.ics">iPhone / Kalendar lain</a>
+    </div>
+</dialog>
+
+<!-- Lokasi sheet -->
+<dialog class="sheet" id="sheet-loc" aria-labelledby="sheet-loc-title">
+    <button type="button" class="modal-close" data-close aria-label="Tutup">×</button>
+    <h2 id="sheet-loc-title">Lokasi Majlis</h2>
+    <p class="sheet-venue">The Urban Kuala Lumpur</p>
+    <p class="sheet-sub">306, Jln Ampang, Kampung Berembang,<br>55000 Kuala Lumpur</p>
+    <div class="sheet-btns">
+        <a class="sheet-btn" data-nav="gmaps" href="https://www.google.com/maps/dir/?api=1&amp;destination=The%20Urban%20Kuala%20Lumpur%2C%20306%2C%20Jalan%20Ampang%2C%20Kampung%20Berembang%2C%2055000%20Kuala%20Lumpur" target="_blank" rel="noopener">Google Maps</a>
+        <a class="sheet-btn alt" data-nav="waze" href="https://www.waze.com/ul?q=The%20Urban%20Kuala%20Lumpur%2C%20306%20Jalan%20Ampang%2C%20Kuala%20Lumpur&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
+    </div>
+</dialog>
+
 <!-- Firebase: RSVP + guest wishes. Configure in rsvp.js -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="rsvp.js?v=6"></script>
-<script src="script.js?v=7"></script>
+<script src="script.js?v=8"></script>
 </body>
 </html>

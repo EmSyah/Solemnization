@@ -9,6 +9,7 @@
     --green: #36471d;
     --gold: #a9853e;
     --paper: #fffaf9;
+    --dock: calc(64px + env(safe-area-inset-bottom));
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -60,7 +61,7 @@ button { font: inherit; cursor: pointer; }
 
 /* ---------- Music button ---------- */
 #music-toggle {
-    position: fixed; right: max(14px, calc(50vw - var(--page-w) / 2 + 14px)); bottom: 18px; z-index: 40;
+    position: fixed; right: max(14px, calc(50vw - var(--page-w) / 2 + 14px)); bottom: calc(var(--dock) + 14px); z-index: 40;
     width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(211, 161, 63, .6);
     background: rgba(255, 250, 249, .9); color: var(--gold); display: grid; place-items: center;
     box-shadow: 0 6px 16px rgba(120, 70, 60, .18);
@@ -216,3 +217,47 @@ dialog::backdrop { background: rgba(60, 30, 35, .45); backdrop-filter: blur(2px)
 .my-badge.no { background: #8a7a66; }
 .my-edit { margin-top: calc(10 * var(--u)); cursor: pointer; font-family: inherit; }
 .my-edit::before { display: none; }
+
+/* ---------- Bottom bar: Kalendar / RSVP / Lokasi ---------- */
+body:not(.locked) { padding-bottom: var(--dock); }
+#dock {
+    position: fixed; left: 50%; bottom: 0; z-index: 45; transform: translateX(-50%);
+    width: var(--page-w); height: var(--dock); padding-bottom: env(safe-area-inset-bottom);
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    background: rgba(255, 250, 249, .96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(169, 133, 62, .45); box-shadow: 0 -6px 20px rgba(120, 60, 70, .12);
+    animation: dock-in .6s ease both;
+}
+#dock[hidden] { display: none; }
+@keyframes dock-in { from { transform: translate(-50%, 100%); } }
+#dock button {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    border: 0; background: none; color: var(--green); font-size: 13px; -webkit-tap-highlight-color: transparent;
+}
+#dock button:active { background: rgba(169, 133, 62, .1); }
+#dock button:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; border-radius: 10px; }
+#dock svg { width: 25px; height: 25px; fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Kalendar and Lokasi slide up from the bottom bar */
+dialog.sheet {
+    width: var(--page-w); max-width: 100vw; margin: auto auto 0; padding: 26px 22px calc(26px + env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0; text-align: center; position: fixed;
+}
+dialog.sheet[open] { animation: sheet-up .32s cubic-bezier(.2, .8, .2, 1); }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+.sheet h2 { margin: 8px 0 10px; font: 400 26px/1.2 'Gloock', Georgia, serif; color: var(--green); }
+.sheet .modal-close:focus { outline: 0; }
+.sheet .modal-close:focus-visible { outline: 2px solid rgba(211, 161, 63, .45); }
+.sheet-date { display: flex; justify-content: center; align-items: center; gap: 14px; color: var(--green); }
+.sheet-date b { font: 400 58px/1 'Great Vibes', cursive; }
+.sheet-date span { padding: 5px 8px; border-block: 1px solid rgba(169, 133, 62, .6); font: 600 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.sheet-sub { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: var(--gold); }
+.sheet-venue { margin: 0; font: 400 18px 'Gloock', Georgia, serif; color: var(--green); }
+.sheet-btns { display: grid; gap: 10px; margin-top: 20px; }
+.sheet-btn {
+    display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px;
+    background: #ad873a; color: #fffaf1; font-size: 16px; text-decoration: none; box-shadow: 0 6px 14px rgba(150, 110, 40, .25);
+}
+.sheet-btn.alt { background: #fff; color: var(--green); border: 1px solid rgba(169, 133, 62, .6); box-shadow: none; }
+.sheet-btn:active { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) { #dock, dialog.sheet[open] { animation: none; } }
