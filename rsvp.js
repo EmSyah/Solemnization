@@ -99,7 +99,8 @@ const FIREBASE_CONFIG = {
 
     const app = firebase.initializeApp(FIREBASE_CONFIG);
     const db = app.database();
-    const rsvps = db.ref('rsvps');
+    const rsvps = db.ref('rsvps');      // private: only the guest who sent it (and the hosts, in the console) can read it
+    const wishes = db.ref('wishes');    // public: just the name and wish shown on page 4
 
     // Anonymous sign-in gives this phone a private ID, so only this phone can change its own RSVP.
     // (Needs Authentication → Sign-in method → Anonymous turned on; without it RSVPs still work,
@@ -115,19 +116,27 @@ const FIREBASE_CONFIG = {
         });
     }));
 
-    rsvps.orderByChild('timestamp').on('value', snap => {
+    wishes.orderByChild('timestamp').on('value', snap => {
         const items = [];
         snap.forEach(c => { items.push(c.val()); });
         render(items);
-        // keep the remembered RSVP in step with the database (and forget it if the hosts deleted it)
-        if (mine) {
-            const c = snap.child(mine.id);
-            if (!c.exists()) remember(null);
-            else { const v = c.val(); remember({ id: mine.id, nama: v.nama, kehadiran: v.kehadiran, jumlah: v.jumlah, ucapan: v.ucapan }); }
-        }
     }, err => {
         console.error('Guest wishes could not load:', err.code);
         list.replaceChildren(Object.assign(document.createElement('li'), { className: 'empty', textContent: 'Ucapan tidak dapat dimuatkan buat masa ini.' }));
+    });
+
+    // keep the remembered RSVP in step with the database (and forget it if the hosts deleted it)
+    if (mine) (async () => {
+        const { id } = mine;
+        if (!await getUser()) return;
+        const v = (await rsvps.child(id).once('value')).val();
+        if (mine && mine.id === id) remember(v && { id, nama: v.nama, kehadiran: v.kehadiran, jumlah: v.jumlah, ucapan: v.ucapan });
+    })().catch(err => console.warn('Could not check the saved RSVP:', err.code || err.message));
+
+    // The private RSVP and its public wish are saved together, or not at all.
+    const save = (id, data) => db.ref().update({
+        [`rsvps/${id}`]: data,
+        [`wishes/${id}`]: data.ucapan ? { nama: data.nama, ucapan: data.ucapan, timestamp: data.timestamp } : null
     });
 
     function waitForConnection() {
@@ -161,10 +170,10 @@ const FIREBASE_CONFIG = {
             if (user) data.uid = user.uid;
             let id = null;
             if (mine && user) {
-                try { await rsvps.child(mine.id).set(data); id = mine.id; }   // update this phone's RSVP
+                try { await save(mine.id, data); id = mine.id; }   // update this phone's RSVP
                 catch (err) { if (!/permission/i.test(err.code || err.message)) throw err; }
             }
-            if (!id) { id = rsvps.push().key; await rsvps.child(id).set(data); }
+            if (!id) { id = rsvps.push().key; await save(id, data); }
             const updated = mine && id === mine.id;
             remember({ id, nama: data.nama, kehadiran: data.kehadiran, jumlah: data.jumlah, ucapan: data.ucapan });
             msg.className = 'form-msg ok';

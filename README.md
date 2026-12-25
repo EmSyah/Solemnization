@@ -17,11 +17,12 @@ A Digital Wedding Invitation Project
 4. **Atur Cara Majlis:** the programme and the **Sahkan Kehadiran** (RSVP) button. Below them are a live countdown to the wedding and the guest wishes (Ucapan Tetamu).
 
 ## RSVP and guest wishes (Firebase)
-**Sahkan Kehadiran** opens a form with Nama, Kehadiran, Bilangan tetamu and Ucapan. Each reply is saved to Firebase Realtime Database under `rsvps`. Wishes then appear straight away on page 4 for everyone.
+**Sahkan Kehadiran** opens a form with Nama, Kehadiran, Bilangan tetamu and Ucapan. Each reply is saved to Firebase Realtime Database under `rsvps`, which is private. The name and wish are also copied to `wishes`, which is public. Wishes then appear straight away on page 4 for everyone.
 
 - **Reading replies:** in the Firebase console, go to Realtime Database → Data → `rsvps`.
+- **Removing a reply:** delete it under `rsvps`, and delete the entry with the same ID under `wishes` if there is one.
 - **Security rules:** `database.rules.json` holds the rules. Paste it into Realtime Database → Rules and click Publish.
-- **What guests can do:** they can add a reply but can't edit or delete one. Every field is checked, for example attendance must be *Hadir* or *Tidak Hadir* and the guest count must be 1–5.
+- **What guests can do:** they can add a reply, and see or change only their own. They can't see who else is coming. Every field is checked, for example attendance must be *Hadir* or *Tidak Hadir* and the guest count must be 1–5.
 - **Configuration:** the Firebase web config lives in `rsvp.js` (`FIREBASE_CONFIG`). A Firebase web config isn't secret: the database rules are what protect the data.
 
 ## Files
