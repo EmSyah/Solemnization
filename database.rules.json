@@ -3,11 +3,8 @@
     ".read": false,
     ".write": false,
     "rsvps": {
-      ".read": true,
-      ".indexOn": [
-        "timestamp"
-      ],
       "$id": {
+        ".read": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid)",
         ".write": "newData.exists() && (!data.exists() || (auth != null && data.child('uid').val() === auth.uid))",
         ".validate": "newData.hasChildren(['nama', 'kehadiran', 'jumlah', 'ucapan', 'timestamp'])",
         "nama": {
@@ -27,6 +24,28 @@
         },
         "uid": {
           ".validate": "auth != null && newData.val() === auth.uid"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "wishes": {
+      ".read": true,
+      ".indexOn": [
+        "timestamp"
+      ],
+      "$id": {
+        ".write": "!data.exists() || (auth != null && root.child('rsvps').child($id).child('uid').val() === auth.uid)",
+        ".validate": "newData.hasChildren(['nama', 'ucapan', 'timestamp']) && newData.child('nama').val() === newData.parent().parent().child('rsvps').child($id).child('nama').val() && newData.child('ucapan').val() === newData.parent().parent().child('rsvps').child($id).child('ucapan').val()",
+        "nama": {
+          ".validate": "newData.isString()"
+        },
+        "ucapan": {
+          ".validate": "newData.isString() && newData.val().length > 0"
+        },
+        "timestamp": {
+          ".validate": "newData.isNumber() && newData.val() === now"
         },
         "$other": {
           ".validate": false
