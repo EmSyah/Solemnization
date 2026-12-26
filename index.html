@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Alice&family=Gloock&family=Great+Vibes&family=Josefin+Sans:wght@600&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="img/canva/cover.webp">
-    <link rel="stylesheet" href="style.css?v=22">
+    <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body class="locked">
 
@@ -34,7 +34,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="18" cy="16" r="3" fill="currentColor"/></svg>
 </button>
 <div id="petals" aria-hidden="true"></div>
-<audio id="bg-music" src="music/jodoh-berdua.mp3" loop preload="auto"></audio>
+<audio id="bg-music" src="music/jodoh-berdua.mp3" loop preload="none"></audio>
 
 <!--
   Each page is a 360-unit-wide artboard (720 units tall like Canva; page 4 is 960 for the extra sections), the same size as the Canva pages.
@@ -88,12 +88,13 @@
                 </div>
             </div>
 
-            <!-- Guest wishes (live from Firebase, written through the RSVP form) -->
+            <!-- Guest wishes (newest first, written through the RSVP form) -->
             <div class="block fade">
                 <h2 class="c-title">Ucapan Tetamu</h2>
                 <ul id="wish-list" class="wish-list" aria-label="Ucapan tetamu" tabindex="0">
                     <li class="empty">Belum ada ucapan. Jadilah yang pertama!</li>
                 </ul>
+                <button type="button" class="cal-btn wish-more" id="wish-more" hidden>Lihat lagi</button>
             </div>
         </div>
         <img class="p4-bottom" src="img/canva/page4-bottom.webp" alt="">
@@ -105,7 +106,7 @@
     <form id="rsvp-form" novalidate>
         <button type="button" class="modal-close" id="rsvp-close" aria-label="Tutup">×</button>
         <h2 id="rsvp-title">Sahkan Kehadiran</h2>
-        <p class="modal-intro">Mohon maklumkan kehadiran anda ke majlis kami.</p>
+        <p class="modal-intro">Mohon maklumkan kehadiran anda ke majlis kami. Sudah RSVP? Tak perlu hantar semula.</p>
         <input name="nama" maxlength="100" placeholder="Nama penuh" aria-label="Nama penuh" autocomplete="name" required>
         <select name="kehadiran" aria-label="Kehadiran" required>
             <option value="" disabled selected hidden>Kehadiran</option>
@@ -171,8 +172,7 @@
 <!-- Firebase: RSVP + guest wishes. Configure in rsvp.js -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="rsvp.js?v=7"></script>
+<script src="rsvp.js?v=8"></script>
 <script src="script.js?v=8"></script>
 </body>
 </html>
