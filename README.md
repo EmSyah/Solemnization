@@ -17,7 +17,9 @@ A Digital Wedding Invitation Project
 4. **Atur Cara Majlis:** the programme and the **Sahkan Kehadiran** (RSVP) button. Below them are a live countdown to the wedding and the guest wishes (Ucapan Tetamu).
 
 ## RSVP and guest wishes (Firebase)
-**Sahkan Kehadiran** opens a form with Nama, Kehadiran, Bilangan tetamu and Ucapan. Each reply is saved to Firebase Realtime Database under `rsvps`, which is private. The name and wish are also copied to `wishes`, which is public. Wishes then appear straight away on page 4 for everyone.
+**Sahkan Kehadiran** opens a form with Nama, Kehadiran, Bilangan tetamu and Ucapan. Each reply is saved to Firebase Realtime Database under `rsvps`, which is private. The name and wish are also copied to `wishes`, which is public. The newest 50 wishes show on page 4, with a **Lihat lagi** button for older ones. Guests see each other's new wishes when they refresh.
+
+The site uses plain web requests instead of Firebase's live connection, because the free plan allows only 100 live connections at once.
 
 - **Reading replies:** in the Firebase console, go to Realtime Database → Data → `rsvps`.
 - **Removing a reply:** delete it under `rsvps`, and delete the entry with the same ID under `wishes` if there is one.
