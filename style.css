@@ -218,7 +218,6 @@ dialog::backdrop { background: rgba(60, 30, 35, .45); backdrop-filter: blur(2px)
 .my-edit { margin-top: calc(10 * var(--u)); cursor: pointer; font-family: inherit; }
 .my-edit::before, .wish-more::before { display: none; }
 .wish-more { min-height: 44px; padding-inline: calc(28 * var(--u)); margin-top: calc(6 * var(--u)); cursor: pointer; font-family: inherit; }
-.wish-more[hidden] { display: none; }
 
 /* ---------- Bottom bar: Kalendar / RSVP / Lokasi ---------- */
 body:not(.locked) { padding-bottom: var(--dock); }

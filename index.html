@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Alice&family=Gloock&family=Great+Vibes&family=Josefin+Sans:wght@600&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="img/canva/cover.webp">
-    <link rel="stylesheet" href="style.css?v=23">
+    <link rel="stylesheet" href="style.css?v=24">
 </head>
 <body class="locked">
 
@@ -93,8 +93,8 @@
                 <h2 class="c-title">Ucapan Tetamu</h2>
                 <ul id="wish-list" class="wish-list" aria-label="Ucapan tetamu" tabindex="0">
                     <li class="empty">Belum ada ucapan. Jadilah yang pertama!</li>
+                    <li class="empty" id="wish-end" hidden><button type="button" class="cal-btn wish-more" id="wish-more">Lihat lagi</button></li>
                 </ul>
-                <button type="button" class="cal-btn wish-more" id="wish-more" hidden>Lihat lagi</button>
             </div>
         </div>
         <img class="p4-bottom" src="img/canva/page4-bottom.webp" alt="">
@@ -172,7 +172,7 @@
 <!-- Firebase: RSVP + guest wishes. Configure in rsvp.js -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="rsvp.js?v=8"></script>
+<script src="rsvp.js?v=9"></script>
 <script src="script.js?v=8"></script>
 </body>
 </html>
