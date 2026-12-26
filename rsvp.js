@@ -127,19 +127,19 @@ const FIREBASE_CONFIG = {
     }));
 
     // ---------- guest wishes: the newest 50, and 50 more per tap on "Lihat lagi" ----------
-    const PAGE = 50, more = $('#wish-more');
+    const PAGE = 50, more = $('#wish-more'), end = $('#wish-end');   // the button is the list's last row, so guests meet it after the last wish
     let shown = PAGE;
     // shortcut: each tap reloads the wishes already shown, page by timestamp if guests ever scroll through thousands.
     async function loadWishes() {
         const found = await api('wishes', { params: { orderBy: '"timestamp"', limitToLast: shown + 1 } });   // one extra, to know if there are more
         const items = Object.values(found || {}).sort((a, b) => b.timestamp - a.timestamp);
         render(items.slice(0, shown));
-        more.hidden = items.length <= shown;
+        if (items.length > shown) { end.hidden = false; list.append(end); }
     }
     more.addEventListener('click', async () => {
         more.disabled = true;
         shown += PAGE;
-        try { await loadWishes(); }
+        try { await loadWishes(); list.focus({ preventScroll: true }); }
         catch (err) { shown -= PAGE; console.error('More wishes could not load:', err.message); }
         finally { more.disabled = false; }
     });
